@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todolist App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Daftar Tugas</h1>
+
+    <!-- Input tambah todo -->
+    <div class="add-todo-section">
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="Tambahkan tugas baru..."
+          maxlength="50"
+          autocomplete="off"
+        />
+        <button id="add-btn" class="btn btn-primary">Tambah</button>
+      </div>
+      <p id="validation-message" class="validation-message" aria-live="polite"></p>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-section" role="group" aria-label="Filter tugas">
+      <button class="btn btn-filter active" data-filter="all">Semua</button>
+      <button class="btn btn-filter" data-filter="active">Belum Selesai</button>
+      <button class="btn btn-filter" data-filter="completed">Selesai</button>
+    </div>
+
+    <!-- Daftar todo -->
+    <ul id="todo-list" class="todo-list" aria-label="Daftar tugas">
+      <!-- Todo items akan dirender oleh renderer.js -->
+    </ul>
+
+    <!-- Empty state -->
+    <div id="empty-state" class="empty-state" hidden>
+      <p id="empty-state-message">Belum ada tugas. Tambahkan tugas pertama Anda!</p>
+    </div>
+
+    <!-- Ringkasan status -->
+    <div id="summary" class="summary" aria-live="polite">
+      <span id="summary-text"></span>
+    </div>
+  </div>
+
+  <script src="src/todoService.js"></script>
+  <script src="src/store.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

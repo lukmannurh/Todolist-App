@@ -1,0 +1,12 @@
+{
+  "name": "todolist-app",
+  "version": "1.0.0",
+  "description": "Aplikasi todo list sederhana berbasis browser — tanpa framework, tanpa build step",
+  "scripts": {
+    "test": "jest --runInBand"
+  },
+  "devDependencies": {
+    "fast-check": "^3.15.0",
+    "jest": "^29.7.0"
+  }
+}

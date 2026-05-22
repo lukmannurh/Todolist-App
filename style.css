@@ -1,0 +1,377 @@
+/* ===========================
+   Reset & Base
+   =========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Arial Black', 'Arial Bold', Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #000000;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* ===========================
+   Container
+   =========================== */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #FFE600;
+  border: 3px solid #000000;
+  border-radius: 0;
+  box-shadow: 6px 6px 0px #000000;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #000000;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ===========================
+   Add Todo Section
+   =========================== */
+.add-todo-section {
+  margin-bottom: 1.25rem;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 3px solid #000000;
+  border-radius: 0;
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: 3px 3px 0px #000000;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+.todo-input:focus {
+  box-shadow: 5px 5px 0px #000000;
+  transform: translate(-1px, -1px);
+}
+
+.todo-input.input-error {
+  border-color: #ff0000;
+  box-shadow: 3px 3px 0px #ff0000;
+}
+
+/* ===========================
+   Buttons
+   =========================== */
+.btn {
+  padding: 0.625rem 1.125rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  border: 3px solid #000000;
+  border-radius: 0;
+  cursor: pointer;
+  transition: box-shadow 0.1s, transform 0.1s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background-color: #000000;
+  color: #FFE600;
+  box-shadow: 4px 4px 0px #555555;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.btn-primary:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+/* ===========================
+   Filter Section
+   =========================== */
+.filter-section {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.btn-filter {
+  background-color: #ffffff;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 3px 3px 0px #000000;
+  flex: 1;
+  min-width: 100px;
+  font-weight: 800;
+}
+
+.btn-filter:hover {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.btn-filter.active {
+  background-color: #000000;
+  color: #FFE600;
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+/* ===========================
+   Validation Message
+   =========================== */
+.validation-message {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #cc0000;
+  margin-top: 0.375rem;
+  min-height: 1.25rem;
+}
+
+.validation-message:empty {
+  display: none;
+}
+
+/* ===========================
+   Todo List
+   =========================== */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ===========================
+   Todo Item
+   =========================== */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 0;
+  box-shadow: 4px 4px 0px #000000;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+.todo-item:hover {
+  box-shadow: 2px 2px 0px #000000;
+  transform: translate(2px, 2px);
+}
+
+/* Completed todo — strikethrough & muted */
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: #888888;
+}
+
+.todo-item.completed {
+  background-color: #f0f0f0;
+  opacity: 0.85;
+}
+
+.todo-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  accent-color: #000000;
+  flex-shrink: 0;
+  border: 2px solid #000000;
+}
+
+.todo-title {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 700;
+  word-break: break-word;
+  color: #000000;
+}
+
+/* Edit mode input */
+.todo-edit-input {
+  flex: 1;
+  padding: 0.375rem 0.625rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 3px solid #000000;
+  border-radius: 0;
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.todo-edit-input:focus {
+  box-shadow: 5px 5px 0px #000000;
+  transform: translate(-1px, -1px);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.375rem;
+  flex-shrink: 0;
+}
+
+.btn-edit {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px #000000;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.btn-edit:hover {
+  background-color: #FFE600;
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.btn-delete {
+  background-color: #ffffff;
+  color: #cc0000;
+  border: 2px solid #cc0000;
+  box-shadow: 2px 2px 0px #cc0000;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.btn-delete:hover {
+  background-color: #ff0000;
+  color: #ffffff;
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.btn-save {
+  background-color: #000000;
+  color: #FFE600;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px #555555;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.btn-save:hover {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.btn-cancel {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px #000000;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.btn-cancel:hover {
+  background-color: #f0f0f0;
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+/* Edit validation message */
+.edit-validation-message {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cc0000;
+  margin-top: 0.25rem;
+  width: 100%;
+}
+
+/* ===========================
+   Empty State
+   =========================== */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 3px dashed #000000;
+  background-color: #ffffff;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #555555;
+}
+
+/* ===========================
+   Summary
+   =========================== */
+.summary {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 3px solid #000000;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #000000;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-all-done {
+  color: #000000;
+  font-weight: 900;
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 480px) {
+  .container {
+    padding: 1.25rem;
+    box-shadow: 4px 4px 0px #000000;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .input-wrapper {
+    flex-direction: column;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .todo-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
