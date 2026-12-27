@@ -1,22 +1,23 @@
 # Todolist App
 
-Aplikasi todo list sederhana berbasis browser — tanpa framework, tanpa build step. Cukup buka `index.html` langsung di browser.
+A simple browser-based todo list app — no framework, no build step. Just open
+`index.html` directly in a browser.
 
-## Fitur
+## Features
 
-- Tambah, edit, hapus tugas
-- Tandai tugas selesai / belum selesai
-- Filter: Semua, Belum Selesai, Selesai
-- Ringkasan jumlah tugas yang belum selesai
-- Data tersimpan otomatis via `localStorage`
-- Validasi judul: minimal 3 karakter, maksimal 50 karakter
-- Desain Neobrutalism (border hitam tebal, hard shadow, warna kuning kontras)
+- Add, edit, and delete tasks
+- Mark tasks done / not done
+- Filters: All, Not Done, Done
+- Summary count of unfinished tasks
+- Data saved automatically through `localStorage`
+- Title validation: minimum 3 characters, maximum 50 characters
+- Neobrutalism design (thick black borders, hard shadows, contrasting yellow)
 
-## Cara Pakai
+## Usage
 
-Buka file `index.html` di browser — tidak perlu server atau build step.
+Open `index.html` in a browser — no server or build step needed.
 
-## Struktur Proyek
+## Project structure
 
 ```
 todolist-app/
@@ -43,11 +44,12 @@ npm install
 npm test
 ```
 
-Menggunakan **Jest** untuk unit tests dan **fast-check** untuk property-based tests (min. 100 iterasi per property).
+Uses **Jest** for unit tests and **fast-check** for property-based tests
+(minimum 100 iterations per property).
 
-## Tech Stack
+## Tech stack
 
-- HTML5 + CSS3 + JavaScript Vanilla (ES6+)
+- HTML5 + CSS3 + vanilla JavaScript (ES6+)
 - Jest — test runner
 - fast-check — property-based testing
-- localStorage — persistensi data
+- localStorage — data persistence
