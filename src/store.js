@@ -24,8 +24,16 @@ function load() {
 
     const parsed = JSON.parse(raw);
 
-    // Validate structure: todos must be an Array
+    // Validate structure: todos must be an Array of todo items,
+    // filter must be a known value.
     if (!parsed || !Array.isArray(parsed.todos)) return null;
+    const validTodo = (t) =>
+      t && typeof t.id === 'string' && typeof t.title === 'string' &&
+      typeof t.completed === 'boolean' && typeof t.createdAt === 'number';
+    if (!parsed.todos.every(validTodo)) return null;
+    if (!['all', 'active', 'completed'].includes(parsed.filter)) {
+      parsed.filter = 'all';
+    }
 
     return parsed;
   } catch (e) {
